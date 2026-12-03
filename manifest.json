@@ -1,0 +1,10 @@
+{
+  "name": "Travellers Friend",
+  "short_name": "Travellers Friend",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7faf8",
+  "theme_color": "#102a2a",
+  "description": "Shop, discover and explore with Travellers Friend.",
+  "icons": []
+}

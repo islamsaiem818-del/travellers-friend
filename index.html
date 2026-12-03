@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a2a">
+  <meta name="description" content="Travellers Friend — Shop everything in one place.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Travellers Friend</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">TF</div>
+    <div class="brand"><b>Travellers Friend</b><small>SHOP • DISCOVER • EXPLORE</small></div>
+    <button class="icon-btn" id="adminOpen" aria-label="Admin demo">⚙</button>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <span class="eyebrow">WELCOME TO YOUR EVERYDAY STORE</span>
+        <h1>Find your next<br><em>favourite thing.</em></h1>
+        <p>Travel essentials, gadgets, fashion and more — all in one place.</p>
+        <label class="search"><span>⌕</span><input id="searchInput" placeholder="Search products..." aria-label="Search products"></label>
+      </div>
+      <div class="section-head"><div><span class="eyebrow">BROWSE</span><h2>Categories</h2></div></div>
+      <div class="chips" id="categories"></div>
+      <div class="section-head"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Popular products</h2></div><span class="muted" id="productCount"></span></div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section id="explorePage" class="page">
+      <div class="page-title"><span class="eyebrow">DISCOVER MORE</span><h1>Explore</h1><p>Search across every category.</p></div>
+      <label class="search"><span>⌕</span><input id="exploreSearch" placeholder="What are you looking for?"></label>
+      <div class="products" id="exploreProducts"></div>
+    </section>
+
+    <section id="cartPage" class="page">
+      <div class="page-title"><span class="eyebrow">YOUR SELECTION</span><h1>Shopping cart</h1><p>Review your items before placing an order.</p></div>
+      <div id="cartItems"></div>
+      <div class="total-row"><span>Subtotal</span><b id="cartTotal">৳0</b></div>
+      <button class="primary full" id="checkoutBtn">Continue to order</button>
+    </section>
+
+    <section id="ordersPage" class="page">
+      <div class="page-title"><span class="eyebrow">YOUR PURCHASES</span><h1>My orders</h1><p>Your order records and printable invoices.</p></div>
+      <div id="ordersList"></div>
+    </section>
+
+    <section id="profilePage" class="page">
+      <div class="page-title"><span class="eyebrow">YOUR ACCOUNT</span><h1>Profile</h1><p>Sign-in will be connected in the Firebase setup stage.</p></div>
+      <div class="panel">
+        <div class="avatar">TF</div><h2>Welcome, Shopper</h2>
+        <p class="muted">Demo profile — no account is connected yet.</p>
+        <button class="secondary full" id="signInInfo">Set up email / phone login</button>
+      </div>
+      <div class="panel"><h3>About Travellers Friend</h3><p class="muted">A simple place to discover useful products for everyday life and travel.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item selected" data-page="home"><span>⌂</span><small>Home</small></button>
+    <button class="nav-item" data-page="explore"><span>⌕</span><small>Explore</small></button>
+    <button class="nav-item cart-nav" data-page="cart"><span>▢<i id="cartBadge">0</i></span><small>Cart</small></button>
+    <button class="nav-item" data-page="orders"><span>▤</span><small>Orders</small></button>
+    <button class="nav-item" data-page="profile"><span>◉</span><small>Profile</small></button>
+  </nav>
+
+  <dialog id="checkoutDialog">
+    <form method="dialog" id="checkoutForm">
+      <div class="dialog-head"><div><span class="eyebrow">ALMOST THERE</span><h2>Place your order</h2></div><button class="icon-btn close" value="cancel">×</button></div>
+      <label>Full name<input name="name" required placeholder="Your name"></label>
+      <label>Mobile number<input name="phone" required inputmode="tel" placeholder="01XXXXXXXXX"></label>
+      <label>Delivery address<textarea name="address" required placeholder="House, road, area, district"></textarea></label>
+      <div class="payment-note"><b>Manual payment</b><p>Payment instructions and verified bKash / Nagad number will be added by the shop owner before launch. Do not send money to an unverified number.</p></div>
+      <button class="primary full" value="default">Confirm demo order</button>
+      <p class="tiny muted">Demo only: this order is saved on this device, not sent to a real shop.</p>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog">
+    <form method="dialog" id="adminForm">
+      <div class="dialog-head"><div><span class="eyebrow">STORE MANAGEMENT</span><h2>Admin demo</h2></div><button class="icon-btn close" value="cancel">×</button></div>
+      <div class="warning">Prototype only. This demo admin screen is NOT secure. Do not publish it as a real admin system.</div>
+      <label>Product name<input name="product" required placeholder="e.g. Travel backpack"></label>
+      <label>Price (BDT)<input name="price" required type="number" min="1" placeholder="1200"></label>
+      <label>Category<select name="category"><option>Travel</option><option>Gadgets</option><option>Fashion</option><option>Home</option><option>Other</option></select></label>
+      <label>Image URL (optional)<input name="image" placeholder="https://..."></label>
+      <button class="primary full" value="default">Add demo product</button>
+      <p class="tiny muted">Real admin-only access will be protected using Firebase Authentication and Firestore Security Rules.</p>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
